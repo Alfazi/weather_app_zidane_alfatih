@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/weather_data.dart';
 import 'widgets/adaptive_weather_list.dart';
+import 'pages/about_page.dart';
 
 void main() {
   runApp(const WeatherApp());
@@ -41,6 +42,18 @@ class WeatherHomePage extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'Tentang Aplikasi',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: AdaptiveWeatherList(weatherList: weatherList),
     );
